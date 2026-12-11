@@ -1,0 +1,18 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="brand">SkySteppe Travel</div>
+      <p>Өндөрт нис. Дэлхийг нээ.</p>
+    </div>
+    <div>
+      <nav class="footer-links">
+        <a href="{% url 'airline:flights' %}">Нислэг</a>
+        <a href="{% url 'airline:packages' %}">Аялал</a>
+        <a href="{% url 'airline:about' %}">Бидний тухай</a>
+        <a href="{% url 'airline:contact' %}">Холбоо барих</a>
+        <a href="{% url 'airline:ai_chat' %}">AI зөвлөх</a>
+      </nav>
+      <small>© {% now "Y" %} SkySteppe Travel · Жишиг загвар · Үнэ нь жишээ болно.</small>
+    </div>
+  </div>
+</footer>

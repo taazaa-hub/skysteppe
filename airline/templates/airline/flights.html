@@ -1,0 +1,51 @@
+{% extends 'airline/base.html' %}
+{% load humanize %}
+{% block title %}Нислэгүүд | SkySteppe{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">НИСЛЭГИЙН ХУВААРЬ</p>
+    <h1>Нислэгүүд</h1>
+    <p>Улаанбаатараас гарах нислэгүүдийн хуваарь. Нийт {{ flights|length }} нислэг олдлоо.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <form class="filter-bar" method="get">
+      <label class="field"><small>Хаанаас</small><input type="text" value="Улаанбаатар · UBN" readonly></label>
+      <label class="field"><small>Хаашаа (хот эсвэл код)</small><input type="text" name="to" value="{{ query }}" placeholder="Сөүл, NRT..."></label>
+      <label class="field"><small>Дээд үнэ (₮)</small><input type="number" name="max_price" value="{{ max_price }}" min="0" step="10000"></label>
+      <button type="submit" class="btn-main">Шүүх</button>
+      {% if query or max_price %}<a href="{% url 'airline:flights' %}" class="link-arrow align-self-center">Цэвэрлэх ✕</a>{% endif %}
+    </form>
+
+    <div class="table-wrap">
+      <table class="flight-table">
+        <thead>
+          <tr>
+            <th>Код</th><th>Хаанаас</th><th>Хаашаа</th>
+            <th>Цаг</th><th>Гарагууд</th><th>Үнэ</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for f in flights %}
+          <tr>
+            <td data-label="Код"><strong>{{ f.code }}</strong></td>
+            <td data-label="Хаанаас">{{ f.origin }}</td>
+            <td data-label="Хаашаа"><a href="{{ f.destination.get_absolute_url }}">{{ f.destination.city }}</a></td>
+            <td data-label="Цаг">{{ f.departure_time|time:"H:i" }} — {{ f.arrival_time|time:"H:i" }}</td>
+            <td data-label="Гарагууд">{{ f.days }}</td>
+            <td data-label="Үнэ" class="price">₮ {{ f.price|intcomma }}</td>
+            <td><a href="{% url 'airline:booking_create' %}?flight={{ f.pk }}" class="btn-accent btn-sm">Захиалах</a></td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="7">Таны хайлтад тохирох нислэг олдсонгүй. <a href="{% url 'airline:ai_chat' %}">AI зөвлөхөөр хайх уу?</a></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

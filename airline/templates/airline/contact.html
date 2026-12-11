@@ -1,0 +1,28 @@
+{% extends 'airline/base.html' %}
+{% block title %}Холбоо барих | SkySteppe{% endblock %}
+
+{% block content %}
+<section class="contact-band">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Хамтдаа аяллаа төлөвлөе</h2>
+      <p>Нислэг, багц аяллын талаар асуух зүйл байна уу?<br>Бид танд тохирох сонголтыг олоход тусална.</p>
+      <p class="contact-info">Холбоо барих / Contact</p>
+      <p>hello@skysteppe.example · Улаанбаатар, Монгол</p>
+      <p>Шуурхай хариулт хэрэгтэй юу? <a href="{% url 'airline:ai_chat' %}" class="text-white fw-semibold">AI зөвлөхөөс аялал сонгуулаарай →</a></p>
+    </div>
+
+    <form method="post" class="contact-form" novalidate>
+      {% csrf_token %}
+      <h2>Танд юугаар туслах вэ?</h2>
+      {% for field in form %}
+        <div class="mb-2">
+          {{ field }}
+          {% for err in field.errors %}<div class="field-error">{{ err }}</div>{% endfor %}
+        </div>
+      {% endfor %}
+      <button class="btn-accent">Зурвас илгээх →</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

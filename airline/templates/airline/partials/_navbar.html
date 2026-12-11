@@ -1,0 +1,28 @@
+<header class="site-header">
+  <div class="wrap header-flex">
+    <a class="brand" href="{% url 'airline:index' %}">SkySteppe Travel</a>
+
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">☰</label>
+
+    {% with name=request.resolver_match.url_name %}
+    <nav class="main-nav">
+      <a href="{% url 'airline:flights' %}" {% if name == 'flights' %}class="active"{% endif %}>Нислэг</a>
+      <a href="{% url 'airline:destinations' %}" {% if 'destination' in name %}class="active"{% endif %}>Чиглэл</a>
+      <a href="{% url 'airline:packages' %}" {% if 'package' in name %}class="active"{% endif %}>Аялал</a>
+      <a href="{% url 'airline:about' %}" {% if name == 'about' %}class="active"{% endif %}>Бидний тухай</a>
+      <a href="{% url 'airline:contact' %}" {% if name == 'contact' %}class="active"{% endif %}>Холбоо барих</a>
+      <a href="{% url 'airline:ai_chat' %}" class="nav-ai {% if name == 'ai_chat' %}active{% endif %}">✦ AI зөвлөх</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'airline:booking_list' %}" {% if 'booking' in name %}class="active"{% endif %}>Миний захиалга</a>
+        <form method="post" action="{% url 'logout' %}" class="d-inline">
+          {% csrf_token %}
+          <button class="btn-main">Гарах ({{ user.username }})</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}" class="btn-main">Нэвтрэх</a>
+      {% endif %}
+    </nav>
+    {% endwith %}
+  </div>
+</header>

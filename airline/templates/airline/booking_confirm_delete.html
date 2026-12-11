@@ -1,0 +1,17 @@
+{% extends 'airline/base.html' %}
+{% block title %}Захиалга цуцлах | SkySteppe{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="wrap form-narrow">
+    <form method="post" class="card-form">
+      {% csrf_token %}
+      <h2>Захиалга цуцлах уу?</h2>
+      <p><strong>{{ object.flight }}</strong><br>{{ object.full_name }} · {{ object.travel_date|date:"Y.m.d" }}</p>
+      <p class="text-danger">Энэ үйлдлийг буцаах боломжгүй.</p>
+      <button class="btn btn-danger">Тийм, цуцлах</button>
+      <a href="{% url 'airline:booking_list' %}" class="btn btn-link">Үгүй, буцах</a>
+    </form>
+  </div>
+</section>
+{% endblock %}

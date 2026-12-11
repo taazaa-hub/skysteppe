@@ -1,0 +1,33 @@
+{% extends 'airline/base.html' %}
+{% block title %}Бидний тухай | SkySteppe{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">БИДНИЙ ТУХАЙ</p>
+    <h1>Өндөрт нис. Дэлхийг нээ.</h1>
+    <p>SkySteppe Travel нь Монголчуудыг дэлхийн өнцөг булан бүртэй холбохыг зорьсон аяллын компани юм.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="stats">
+      <div><strong>{{ destination_count }}</strong><span>Чиглэл</span></div>
+      <div><strong>{{ flight_count }}</strong><span>Тогтмол нислэг</span></div>
+      <div><strong>5 жил</strong><span>Туршлага</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <h2>Таны аялал, бидний анхаарал</h2>
+    <div class="grid-3 values">
+      <div><h4>Ил тод үнэ</h4><p>Нэмэлт төлбөргүй, ойлгомжтой захиалга.</p></div>
+      <div><h4>Уян хатан сонголт</h4><p>Төлөвлөгөөндөө тохирох тийзээ сонгоорой.</p></div>
+      <div><h4>Үргэлж хамт</h4><p>Аяллын өмнө, аяллын турш тусална.</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

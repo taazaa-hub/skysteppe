@@ -1,0 +1,47 @@
+{% extends 'airline/base.html' %}
+{% load static %}
+{% block title %}AI аялал зөвлөх | SkySteppe{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">ХИЙМЭЛ ОЮУН</p>
+    <h1>✦ AI аялал зөвлөх</h1>
+    <p>Ямар аялал хүсэж байгаагаа чөлөөтэй бичээрэй. Машин сургалтын загвар (scikit-learn, TF-IDF) таны хүсэлтэд хамгийн тохирох чиглэлийг олж санал болгоно.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap chat-wrap">
+    <div class="chat-box" id="chatBox" aria-live="polite">
+      <div class="chat-msg bot">Сайн байна уу! Ямар аялал хүсэж байна? Жишээ нь: «далайн эрэгт дулаан газар», «1 саяас доош шоппинг».</div>
+      {% for m in history %}
+        <div class="chat-msg user">{{ m.question }}</div>
+        <div class="chat-msg bot {% if m.is_error %}error{% endif %}">{{ m.answer }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="chat-suggest">
+      <button type="button" data-q="Далайн эрэгт дулаан газар амрах">🏖 Далайн эрэг, дулаан</button>
+      <button type="button" data-q="Гэр бүлээрээ хүүхэдтэй амрах">👨‍👩‍👧 Гэр бүлээрээ</button>
+      <button type="button" data-q="Түүх соёлтой хямд газар">🏯 Түүх, соёл, хямд</button>
+      <button type="button" data-q="1 сая төгрөгөөс доош шоппинг хийх">🛍 1 саяас доош шоппинг</button>
+    </div>
+
+    <form id="chatForm" class="chat-form" method="post" action="{% url 'airline:ai_ask' %}">
+      {% csrf_token %}
+      <input type="text" name="question" id="chatInput" maxlength="1000" placeholder="Жишээ: Европ руу аялмаар байна" autocomplete="off" required>
+      <button class="btn-accent" id="chatSend">Илгээх</button>
+    </form>
+
+    {% if history %}
+    <form method="post" action="{% url 'airline:ai_clear' %}" class="mt-2">
+      {% csrf_token %}
+      <button class="btn btn-link btn-sm p-0">Хайлтын түүх цэвэрлэх</button>
+    </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'airline/js/chat.js' %}"></script>{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'airline/base.html' %}
+{% load humanize %}
+{% block title %}{{ package.name }} | SkySteppe{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow"><a href="{% url 'airline:packages' %}">АЯЛЛЫН БАГЦ</a></p>
+    <h1>{{ package.name }}</h1>
+    <p>{{ package.nights }} шөнө · ₮ {{ package.price|intcomma }} / хүн</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap detail-grid">
+    <div>
+      <h2>Багцын тухай</h2>
+      <p>{{ package.description|default:"Дэлгэрэнгүй мэдээллийг удахгүй нэмнэ." }}</p>
+      <h3 class="mt-4">Багтсан зүйлс</h3>
+      <ul class="pkg-list">
+        {% for item in package.feature_list %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </div>
+    <aside class="detail-side">
+      <h3>Аяллын мэдээлэл</h3>
+      <div class="side-row"><span>Эхлэх огноо</span><strong>{{ package.start_date|date:"Y оны m сарын d"|default:"Тохиролцоно" }}</strong></div>
+      <div class="side-row"><span>Хугацаа</span><strong>{{ package.nights }} шөнө</strong></div>
+      <div class="side-row"><span>Үнэ</span><strong>₮ {{ package.price|intcomma }}</strong></div>
+      <h3 class="mt-4">Чиглэлүүд</h3>
+      {% for d in package.destinations.all %}
+        <a class="side-row" href="{{ d.get_absolute_url }}"><span>{{ d.city }}</span><small>{{ d.country }}</small></a>
+      {% endfor %}
+      <a href="{% url 'airline:contact' %}" class="btn-accent mt-3 d-inline-block">Энэ багцыг сонирхож байна →</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

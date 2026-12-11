@@ -1,0 +1,20 @@
+{% load humanize %}
+<article class="card-dest">
+  <a href="{{ d.get_absolute_url }}">
+    {% if d.image %}
+      <img src="{{ d.image.url }}" alt="{{ d.city }}">
+    {% else %}
+      <div class="img-placeholder"><span>{{ d.airport_code }}</span></div>
+    {% endif %}
+  </a>
+  <div class="card-dest-body">
+    <small>{{ d.country }}</small>
+    <h3>{{ d.city }}</h3>
+    <p class="card-desc">{{ d.description|truncatewords:12|default:"Тайлбар удахгүй нэмэгдэнэ." }}</p>
+    <div class="card-dest-price">
+      <span>Нэг талын тийз</span>
+      <strong>₮ {{ d.price|intcomma }}</strong>
+    </div>
+    <a href="{{ d.get_absolute_url }}" class="link-arrow card-link">Дэлгэрэнгүй →</a>
+  </div>
+</article>

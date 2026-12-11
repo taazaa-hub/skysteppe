@@ -1,0 +1,495 @@
+[
+ {
+  "model": "airline.destination",
+  "pk": 1,
+  "fields": {
+   "city": "Сөүл",
+   "country": "Өмнөд Солонгос",
+   "slug": "icn",
+   "airport_code": "ICN",
+   "description": "Орчин үеийн технологи, эртний ордон, K-pop соёлоороо алдартай Солонгосын нийслэл. Мёндон, Гёнбоккүн ордон, Намсан цамхаг заавал очих газрууд.",
+   "image": "destinations/seoul.jpg",
+   "price": 890000,
+   "is_featured": true,
+   "created_at": "2026-11-01T09:00:00Z",
+   "tags": "хот, соёл, шоппинг, хоол, k-pop, ордон, орчин үе, ойрхон"
+  }
+ },
+ {
+  "model": "airline.destination",
+  "pk": 2,
+  "fields": {
+   "city": "Токио",
+   "country": "Япон",
+   "slug": "nrt",
+   "airport_code": "NRT",
+   "description": "Неон гэрэл, сүм хийд, дэлхийн хамгийн шилдэг хоол нэг дор. Шибуяа, Асакуса, Фүжи уулын аялал санал болгоно.",
+   "image": "destinations/tokyo.jpg",
+   "price": 1250000,
+   "is_featured": true,
+   "created_at": "2026-11-01T09:00:00Z",
+   "tags": "хот, соёл, хоол, сүм, технологи, уул, орчин үе, анимэ"
+  }
+ },
+ {
+  "model": "airline.destination",
+  "pk": 3,
+  "fields": {
+   "city": "Бангкок",
+   "country": "Тайланд",
+   "slug": "bkk",
+   "airport_code": "BKK",
+   "description": "Алтан сүм, гудамжны хоол, хөвөгч зах. Халуун орны амралтын гарц.",
+   "image": "destinations/bangkok.jpg",
+   "price": 1090000,
+   "is_featured": true,
+   "created_at": "2026-11-01T09:00:00Z",
+   "tags": "дулаан, халуун, хоол, сүм, зах, шоппинг, хямд"
+  }
+ },
+ {
+  "model": "airline.destination",
+  "pk": 4,
+  "fields": {
+   "city": "Бээжин",
+   "country": "Хятад",
+   "slug": "pek",
+   "airport_code": "PEK",
+   "description": "Цагаан хэрэм, Хориотой хот, Тэнгэрийн сүм. Түүхэн өвийн төв.",
+   "image": "destinations/beijing.webp",
+   "price": 650000,
+   "is_featured": false,
+   "created_at": "2026-11-01T09:00:00Z",
+   "tags": "түүх, соёл, хэрэм, хямд, ойрхон, сүм"
+  }
+ },
+ {
+  "model": "airline.destination",
+  "pk": 5,
+  "fields": {
+   "city": "Хонг Конг",
+   "country": "Хятад",
+   "slug": "hkg",
+   "airport_code": "HKG",
+   "description": "Тэнгэр баганадсан барилга, Виктория булан, шоппинг, дим сам.",
+   "image": "destinations/hongkong.webp",
+   "price": 980000,
+   "is_featured": false,
+   "created_at": "2026-11-01T09:00:00Z",
+   "tags": "хот, шоппинг, хоол, булан, орчин үе"
+  }
+ },
+ {
+  "model": "airline.destination",
+  "pk": 6,
+  "fields": {
+   "city": "Хөххот",
+   "country": "Хятад",
+   "slug": "het",
+   "airport_code": "HET",
+   "description": "Өвөр Монголын нийслэл. Ойрхон, хямд, соёлын хувьд дотно чиглэл.",
+   "image": "destinations/hohhot.webp",
+   "price": 520000,
+   "is_featured": false,
+   "created_at": "2026-11-01T09:00:00Z",
+   "tags": "хямд, ойрхон, соёл, монгол, богино"
+  }
+ },
+ {
+  "model": "airline.destination",
+  "pk": 7,
+  "fields": {
+   "city": "Пхукет",
+   "country": "Тайланд",
+   "slug": "hkt",
+   "airport_code": "HKT",
+   "description": "Цэлмэг далай, цагаан элсэн эрэг, шумбалт. Гэр бүлийн амралтад тохиромжтой.",
+   "image": "destinations/phuket.jpg",
+   "price": 1190000,
+   "is_featured": false,
+   "created_at": "2026-11-01T09:00:00Z",
+   "tags": "далай, эрэг, дулаан, халуун, шумбалт, гэр бүл, амралт, арал"
+  }
+ },
+ {
+  "model": "airline.destination",
+  "pk": 8,
+  "fields": {
+   "city": "Осака",
+   "country": "Япон",
+   "slug": "kix",
+   "airport_code": "KIX",
+   "description": "Японы гал тогоо гэгддэг хот. Осака цайз, Дотонбори, Universal Studios.",
+   "image": "",
+   "price": 1180000,
+   "is_featured": false,
+   "created_at": "2026-11-01T09:00:00Z",
+   "tags": "хоол, соёл, цайз, гэр бүл, хүүхэд, universal, хот"
+  }
+ },
+ {
+  "model": "airline.destination",
+  "pk": 9,
+  "fields": {
+   "city": "Бусан",
+   "country": "Өмнөд Солонгос",
+   "slug": "pus",
+   "airport_code": "PUS",
+   "description": "Далайн эргийн хот. Хэүндэ эрэг, Гамчон соёлын тосгон, далайн хоол.",
+   "image": "",
+   "price": 840000,
+   "is_featured": false,
+   "created_at": "2026-11-01T09:00:00Z",
+   "tags": "далай, эрэг, хоол, соёл, тосгон, ойрхон, амралт"
+  }
+ },
+ {
+  "model": "airline.destination",
+  "pk": 10,
+  "fields": {
+   "city": "Сингапур",
+   "country": "Сингапур",
+   "slug": "sin",
+   "airport_code": "SIN",
+   "description": "Цэвэр, ногоон, ирээдүйн хот. Gardens by the Bay, Sentosa арал.",
+   "image": "",
+   "price": 1490000,
+   "is_featured": false,
+   "created_at": "2026-11-01T09:00:00Z",
+   "tags": "гэр бүл, хүүхэд, цэцэрлэг, арал, дулаан, орчин үе, цэвэр, амралт"
+  }
+ },
+ {
+  "model": "airline.destination",
+  "pk": 11,
+  "fields": {
+   "city": "Франкфурт",
+   "country": "Герман",
+   "slug": "fra",
+   "airport_code": "FRA",
+   "description": "Европын санхүүгийн төв, Европ даяар аялах тохиромжтой холболтын цэг.",
+   "image": "",
+   "price": 2650000,
+   "is_featured": false,
+   "created_at": "2026-11-01T09:00:00Z",
+   "tags": "европ, бизнес, хот, холболт, санхүү"
+  }
+ },
+ {
+  "model": "airline.destination",
+  "pk": 12,
+  "fields": {
+   "city": "Стамбул",
+   "country": "Турк",
+   "slug": "ist",
+   "airport_code": "IST",
+   "description": "Европ, Азийн уулзвар. Айя София, Босфорын хоолой, Гранд базар.",
+   "image": "",
+   "price": 2290000,
+   "is_featured": false,
+   "created_at": "2026-11-01T09:00:00Z",
+   "tags": "европ, түүх, соёл, зах, шоппинг, хоол, хоолой"
+  }
+ },
+ {
+  "model": "airline.flight",
+  "pk": 1,
+  "fields": {
+   "code": "SS101",
+   "origin": "Улаанбаатар",
+   "destination": 1,
+   "departure_time": "07:40:00",
+   "arrival_time": "11:55:00",
+   "days": "Да, Лх, Ба",
+   "price": 890000,
+   "seats": 180
+  }
+ },
+ {
+  "model": "airline.flight",
+  "pk": 2,
+  "fields": {
+   "code": "SS203",
+   "origin": "Улаанбаатар",
+   "destination": 2,
+   "departure_time": "08:15:00",
+   "arrival_time": "13:40:00",
+   "days": "Мя, Ба, Ня",
+   "price": 1250000,
+   "seats": 180
+  }
+ },
+ {
+  "model": "airline.flight",
+  "pk": 3,
+  "fields": {
+   "code": "SS305",
+   "origin": "Улаанбаатар",
+   "destination": 3,
+   "departure_time": "23:30:00",
+   "arrival_time": "05:45:00",
+   "days": "Да, Пү",
+   "price": 1090000,
+   "seats": 180
+  }
+ },
+ {
+  "model": "airline.flight",
+  "pk": 4,
+  "fields": {
+   "code": "SS407",
+   "origin": "Улаанбаатар",
+   "destination": 4,
+   "departure_time": "09:00:00",
+   "arrival_time": "10:45:00",
+   "days": "Өдөр бүр",
+   "price": 650000,
+   "seats": 180
+  }
+ },
+ {
+  "model": "airline.flight",
+  "pk": 5,
+  "fields": {
+   "code": "SS509",
+   "origin": "Улаанбаатар",
+   "destination": 5,
+   "departure_time": "12:20:00",
+   "arrival_time": "16:35:00",
+   "days": "Мя, Ба",
+   "price": 980000,
+   "seats": 180
+  }
+ },
+ {
+  "model": "airline.flight",
+  "pk": 6,
+  "fields": {
+   "code": "SS611",
+   "origin": "Улаанбаатар",
+   "destination": 6,
+   "departure_time": "14:10:00",
+   "arrival_time": "15:40:00",
+   "days": "Лх, Ня",
+   "price": 520000,
+   "seats": 180
+  }
+ },
+ {
+  "model": "airline.flight",
+  "pk": 7,
+  "fields": {
+   "code": "SS713",
+   "origin": "Улаанбаатар",
+   "destination": 7,
+   "departure_time": "22:50:00",
+   "arrival_time": "06:10:00",
+   "days": "Пү, Ня",
+   "price": 1190000,
+   "seats": 180
+  }
+ },
+ {
+  "model": "airline.flight",
+  "pk": 8,
+  "fields": {
+   "code": "SS815",
+   "origin": "Улаанбаатар",
+   "destination": 8,
+   "departure_time": "08:30:00",
+   "arrival_time": "13:20:00",
+   "days": "Мя, Бя",
+   "price": 1180000,
+   "seats": 180
+  }
+ },
+ {
+  "model": "airline.flight",
+  "pk": 9,
+  "fields": {
+   "code": "SS917",
+   "origin": "Улаанбаатар",
+   "destination": 9,
+   "departure_time": "10:05:00",
+   "arrival_time": "14:00:00",
+   "days": "Лх, Ба",
+   "price": 840000,
+   "seats": 180
+  }
+ },
+ {
+  "model": "airline.flight",
+  "pk": 10,
+  "fields": {
+   "code": "SS121",
+   "origin": "Улаанбаатар",
+   "destination": 10,
+   "departure_time": "21:15:00",
+   "arrival_time": "05:30:00",
+   "days": "Да, Ба",
+   "price": 1490000,
+   "seats": 180
+  }
+ },
+ {
+  "model": "airline.flight",
+  "pk": 11,
+  "fields": {
+   "code": "SS223",
+   "origin": "Улаанбаатар",
+   "destination": 11,
+   "departure_time": "11:00:00",
+   "arrival_time": "15:20:00",
+   "days": "Мя",
+   "price": 2650000,
+   "seats": 180
+  }
+ },
+ {
+  "model": "airline.flight",
+  "pk": 12,
+  "fields": {
+   "code": "SS325",
+   "origin": "Улаанбаатар",
+   "destination": 12,
+   "departure_time": "10:40:00",
+   "arrival_time": "15:10:00",
+   "days": "Пү",
+   "price": 2290000,
+   "seats": 180
+  }
+ },
+ {
+  "model": "airline.flight",
+  "pk": 13,
+  "fields": {
+   "code": "SS102",
+   "origin": "Улаанбаатар",
+   "destination": 1,
+   "departure_time": "18:30:00",
+   "arrival_time": "22:45:00",
+   "days": "Мя, Ня",
+   "price": 920000,
+   "seats": 180
+  }
+ },
+ {
+  "model": "airline.flight",
+  "pk": 14,
+  "fields": {
+   "code": "SS204",
+   "origin": "Улаанбаатар",
+   "destination": 2,
+   "departure_time": "16:00:00",
+   "arrival_time": "21:25:00",
+   "days": "Пү",
+   "price": 1290000,
+   "seats": 180
+  }
+ },
+ {
+  "model": "airline.travelpackage",
+  "pk": 1,
+  "fields": {
+   "name": "Сөүл хотын аялал",
+   "slug": "seoul-city-tour",
+   "destinations": [
+    1
+   ],
+   "price": 1690000,
+   "nights": 4,
+   "features": "Хоёр талын нислэг\n3* зочид буудал\nНисэх буудлын тосолт",
+   "description": "Сөүлийн гол үзвэрүүдийг 4 шөнөд багтаана.",
+   "featured": false,
+   "start_date": "2026-12-20"
+  }
+ },
+ {
+  "model": "airline.travelpackage",
+  "pk": 2,
+  "fields": {
+   "name": "Пхукетийн нарлаг өдрүүд",
+   "slug": "phuket-sunny-days",
+   "destinations": [
+    7,
+    3
+   ],
+   "price": 2490000,
+   "nights": 5,
+   "features": "Хоёр талын нислэг\n4* зочид буудал\nӨглөөний цай\nАрлын аялал",
+   "description": "Бангкокоор дамжин Пхукетийн далайн эрэгт 5 шөнө амарна.",
+   "featured": true,
+   "start_date": "2027-01-10"
+  }
+ },
+ {
+  "model": "airline.travelpackage",
+  "pk": 3,
+  "fields": {
+   "name": "Токио & Киото",
+   "slug": "tokyo-kyoto",
+   "destinations": [
+    2,
+    8
+   ],
+   "price": 3290000,
+   "nights": 6,
+   "features": "Хоёр талын нислэг\nГалт тэрэгний тасалбар\nХөтөчтэй аялал",
+   "description": "Сакура цэцэглэлтийн үеэр Японы хоёр түүхэн хотоор.",
+   "featured": false,
+   "start_date": "2027-03-25"
+  }
+ },
+ {
+  "model": "airline.travelpackage",
+  "pk": 4,
+  "fields": {
+   "name": "Бээжин 3 өдөр",
+   "slug": "beijing-3-days",
+   "destinations": [
+    4
+   ],
+   "price": 1190000,
+   "nights": 3,
+   "features": "Хоёр талын нислэг\n3* зочид буудал\nЦагаан хэрэм рүү аялал",
+   "description": "Богино хугацаанд түүхэн Бээжинтэй танилцана.",
+   "featured": false,
+   "start_date": "2026-12-15"
+  }
+ },
+ {
+  "model": "airline.travelpackage",
+  "pk": 5,
+  "fields": {
+   "name": "Сингапур гэр бүлээрээ",
+   "slug": "singapore-family",
+   "destinations": [
+    10
+   ],
+   "price": 3890000,
+   "nights": 5,
+   "features": "Хоёр талын нислэг\n4* зочид буудал\nUniversal Studios тасалбар\nӨглөөний цай",
+   "description": "Хүүхэдтэй гэр бүлд зориулсан амралт.",
+   "featured": false,
+   "start_date": "2027-02-05"
+  }
+ },
+ {
+  "model": "airline.travelpackage",
+  "pk": 6,
+  "fields": {
+   "name": "Европ: Франкфурт & Стамбул",
+   "slug": "europe-combo",
+   "destinations": [
+    11,
+    12
+   ],
+   "price": 5990000,
+   "nights": 8,
+   "features": "Олон хотын нислэг\n4* зочид буудал\nХотын аялал",
+   "description": "Хоёр тивийг нэг аялалд.",
+   "featured": false,
+   "start_date": "2027-05-01"
+  }
+ }
+]

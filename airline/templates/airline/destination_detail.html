@@ -1,0 +1,60 @@
+{% extends 'airline/base.html' %}
+{% load humanize %}
+{% block title %}{{ destination.city }} | SkySteppe{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow"><a href="{% url 'airline:destinations' %}">ЧИГЛЭЛҮҮД</a> / {{ destination.country|upper }}</p>
+    <h1>{{ destination.city }} <small class="code-tag">{{ destination.airport_code }}</small></h1>
+    <p>Нэг талын тийз ₮ {{ destination.price|intcomma }}-оос</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap detail-grid">
+    <div>
+      {% if destination.image %}
+        <img class="detail-img" src="{{ destination.image.url }}" alt="{{ destination.city }}">
+      {% else %}
+        <div class="img-placeholder detail-img"><span>{{ destination.airport_code }}</span></div>
+      {% endif %}
+      <h2 class="mt-4">Тухай</h2>
+      <p>{{ destination.description|default:"Тайлбар удахгүй нэмэгдэнэ."|linebreaksbr }}</p>
+    </div>
+    <aside class="detail-side">
+      <h3>Нислэгүүд</h3>
+      {% for f in flights %}
+        <div class="side-row">
+          <div><strong>{{ f.code }}</strong><br><small>{{ f.departure_time|time:"H:i" }}–{{ f.arrival_time|time:"H:i" }} · {{ f.days }}</small></div>
+          <div class="text-end"><strong>₮ {{ f.price|intcomma }}</strong><br>
+            <a href="{% url 'airline:booking_create' %}?flight={{ f.pk }}" class="btn-accent btn-sm">Захиалах</a></div>
+        </div>
+      {% empty %}
+        <p>Энэ чиглэлд одоогоор нислэг алга.</p>
+      {% endfor %}
+
+      {% if packages %}
+      <h3 class="mt-4">Холбогдох аяллын багц</h3>
+      {% for p in packages %}
+        <a class="side-row" href="{{ p.get_absolute_url }}"><span>{{ p.name }}</span><strong>₮ {{ p.price|intcomma }}</strong></a>
+      {% endfor %}
+      {% endif %}
+    </aside>
+  </div>
+</section>
+
+{% if similar %}
+<section class="section section-alt similar-section">
+  <div class="wrap">
+    <h2>✦ Танд бас таалагдаж магадгүй <small>· AI зөвлөмж</small></h2>
+    <p class="sub">Шинж тэмдэг, тайлбар, үнийн төстэй байдлаар машин сургалтын загвар сонгосон.</p>
+    <div class="grid-3">
+      {% for d in similar %}
+        {% include 'airline/partials/_destination_card.html' %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

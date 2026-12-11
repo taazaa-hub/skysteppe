@@ -1,0 +1,32 @@
+{% extends 'airline/base.html' %}
+{% load humanize %}
+{% block title %}Аяллын багц | SkySteppe{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">АЯЛЛЫН БАГЦ</p>
+    <h1>Зөвхөн нислэгээс илүү</h1>
+    <p>Нислэг, буудал, дурсамж — нэг аялалд.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid-3">
+      {% for p in packages %}
+      <article class="pkg {% if p.featured %}pkg-featured{% endif %}">
+        {% if p.featured %}<span class="badge-promo">ХАМГИЙН ӨРГӨН ХЭРЭГЛЭГДДЭГ</span>{% endif %}
+        <h3>{{ p.name }}</h3>
+        <p class="pkg-price">₮ {{ p.price|intcomma }}</p>
+        <p class="text-muted small">{{ p.nights }} шөнө · Эхлэх: {{ p.start_date|date:"Y.m.d"|default:"Тохиролцоно" }}</p>
+        <ul class="pkg-list">
+          {% for item in p.feature_list %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+        <a href="{{ p.get_absolute_url }}" class="{% if p.featured %}btn-accent{% else %}btn-main{% endif %}">Дэлгэрэнгүй →</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

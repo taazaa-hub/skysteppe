@@ -1,0 +1,147 @@
+{% extends 'airline/base.html' %}
+{% load static humanize %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero-split">
+  <div class="hero-text">
+    <p class="eyebrow">ТЭНГЭР ТАНЫГ ХҮЛЭЭЖ БАЙНА</p>
+    <h1>Шинэ аялал.<br>Шинэ дурсамж.</h1>
+    <p class="hero-lead">Хүссэн газартаа, хайртай хүмүүстэйгээ.<br>Дараагийн аяллаа бидэнтэй хамт эхлүүлээрэй.</p>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{% url 'airline:destinations' %}" class="btn-accent">Чиглэлүүдийг үзэх →</a>
+      <a href="{% url 'airline:ai_chat' %}" class="btn-main">✦ AI-аас аялал сонгуулах</a>
+    </div>
+    <p class="eyebrow hero-bottom">УЛААНБААТАРААС ДЭЛХИЙ РҮҮ</p>
+  </div>
+  <div class="hero-img">
+    <img src="{% static 'airline/img/hero.jpg' %}" alt="Онгоцны цонхоор харагдах тэнгэр">
+  </div>
+</section>
+
+<!-- НИСЛЭГ ХАЙХ -->
+<section class="booking-section">
+  <div class="wrap">
+    <form class="booking" action="{% url 'airline:flights' %}" method="get">
+      <div class="booking-top">
+        <h2>Нислэг хайх</h2>
+        <div class="trip-options">
+          <span class="active">Хоёр талдаа</span>
+          <span>Нэг талдаа</span>
+          <span>1 зорчигч · Энгийн</span>
+        </div>
+      </div>
+      <div class="booking-fields">
+        <label class="field"><small>Хаанаас</small><input type="text" value="Улаанбаатар · UBN" readonly></label>
+        <label class="field"><small>Хаашаа</small><input type="text" name="to" placeholder="Сөүл, Токио, ICN..."></label>
+        <label class="field"><small>Дээд үнэ (₮)</small><input type="number" name="max_price" min="0" step="10000" placeholder="1500000"></label>
+        <button class="btn-main btn-search">Нислэг хайх →</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- САНАЛ БОЛГОХ НИСЛЭГҮҮД (carousel), DB-ээс -->
+<section class="section reco">
+  <div class="wrap">
+    <h2 class="reco-title">Хямд үнэтэй нислэгүүд</h2>
+    <div class="carousel">
+      <button class="car-btn prev" type="button" aria-label="Өмнөх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="car-track" id="carTrack">
+        {% for f in recommended %}
+        <a href="{{ f.destination.get_absolute_url }}" class="reco-card">
+          {% if f.destination.image %}
+            <img src="{{ f.destination.image.url }}" alt="{{ f.destination.city }}">
+          {% else %}
+            <div class="img-placeholder"><span>{{ f.destination.airport_code }}</span></div>
+          {% endif %}
+          <div class="reco-info">
+            <strong>Улаанбаатар – {{ f.destination.city }}</strong>
+            <span>{{ f.code }} · {{ f.departure_time|time:"H:i" }} · ₮ {{ f.price|intcomma }}</span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      <button class="car-btn next" type="button" aria-label="Дараах"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ОНЦЛОХ ЧИГЛЭЛҮҮД -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Дараагийн зогсоол хаана вэ?</h2>
+        <p>Таны аяллын жагсаалтад нэмэх онцлох чиглэлүүд.</p>
+      </div>
+      <a href="{% url 'airline:destinations' %}" class="link-arrow">Бүх чиглэл →</a>
+    </div>
+    <div class="grid-3">
+      {% for d in destinations %}
+        {% include 'airline/partials/_destination_card.html' %}
+      {% empty %}
+        <p>Онцлох чиглэл одоогоор алга.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ОНЦЛОХ БАГЦ -->
+{% if featured_package %}
+<section class="section section-alt">
+  <div class="wrap">
+    <h2>Зөвхөн нислэгээс илүү</h2>
+    <p class="sub">Нислэг, буудал, дурсамж — нэг аялалд.</p>
+    <div class="promo">
+      <img src="{% static 'airline/img/phuket.jpg' %}" alt="{{ featured_package.name }}">
+      <div class="promo-card">
+        <span class="badge-promo">ОНЦЛОХ БАГЦ</span>
+        <h3>{{ featured_package.name }}</h3>
+        <p>{{ featured_package.nights }} шөнө · {{ featured_package.feature_list|join:" + " }}</p>
+        <p class="promo-price">₮ {{ featured_package.price|intcomma }}-оос / хүн</p>
+        <a href="{{ featured_package.get_absolute_url }}" class="btn-main">Багцын дэлгэрэнгүй →</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ДАВУУ ТАЛ -->
+<section class="section">
+  <div class="wrap">
+    <h2>Таны аялал, бидний анхаарал</h2>
+    <div class="grid-3 values">
+      <div><h4>Ил тод үнэ</h4><p>Нэмэлт төлбөргүй, ойлгомжтой захиалга.</p></div>
+      <div><h4>Уян хатан сонголт</h4><p>Төлөвлөгөөндөө тохирох тийзээ сонгоорой.</p></div>
+      <div><h4>AI аялал зөвлөх</h4><p>Хүссэн аяллаа бичихэд тохирох чиглэлийг санал болгоно.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ХОЛБОО БАРИХ -->
+<section class="contact-band">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Хамтдаа аяллаа төлөвлөе</h2>
+      <p>Нислэг, багц аяллын талаар асуух зүйл байна уу?<br>Бид танд тохирох сонголтыг олоход тусална.</p>
+      <p class="contact-info">Холбоо барих / Contact</p>
+      <p>hello@skysteppe.example · Улаанбаатар, Монгол</p>
+    </div>
+    <form method="post" action="{% url 'airline:contact' %}" class="contact-form">
+      {% csrf_token %}
+      <h2>Танд юугаар туслах вэ?</h2>
+      <div class="form-row">
+        {{ contact_form.name }}
+        {{ contact_form.email }}
+      </div>
+      {{ contact_form.message }}
+      <button class="btn-accent">Зурвас илгээх →</button>
+    </form>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'airline/js/carousel.js' %}"></script>{% endblock %}

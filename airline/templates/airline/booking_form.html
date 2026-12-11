@@ -1,0 +1,33 @@
+{% extends 'airline/base.html' %}
+{% block title %}{% if object %}Захиалга засах{% else %}Шинэ захиалга{% endif %} | SkySteppe{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">ЗАХИАЛГА</p>
+    <h1>{% if object %}Захиалга засах{% else %}Нислэг захиалах{% endif %}</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap form-narrow">
+    <form method="post" class="card-form" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="row g-3">
+        {% for field in form %}
+        <div class="{% if field.name == 'note' or field.name == 'flight' %}col-12{% else %}col-md-6{% endif %}">
+          <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% for err in field.errors %}<div class="field-error">{{ err }}</div>{% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+      <div class="mt-4 d-flex gap-2">
+        <button class="btn-accent">{% if object %}Хадгалах{% else %}Захиалах →{% endif %}</button>
+        <a href="{% url 'airline:booking_list' %}" class="btn btn-link">Буцах</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,490 @@
+/* =====================================================
+   SkySteppe Travel: style.css
+   1. Суурь   2. Товч   3. Header   4. Hero   5. Захиалгын карт
+   6. Секц, grid   7. Онцлох багц   8. Холбоо барих   9. Footer
+   10. Дотоод хуудас   11. Онгоцон заагч   12. Респонсив
+   ===================================================== */
+
+/* ---------- 1. Суурь ---------- */
+:root {
+  --blue: #0B4F9C;
+  --accent: #F5A623;
+  --soft: #F7F9FD;
+  --ink: #1F2937;
+}
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  color: var(--ink);
+  margin: 0;
+}
+
+.wrap {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+h2 { font-weight: 700; font-size: 2rem; }
+
+/* ---------- 2. Товчнууд ---------- */
+.btn-main,
+.btn-accent {
+  display: inline-block;
+  padding: 18px 28px;
+  border-radius: 8px;
+  font-weight: 500;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+.btn-main   { background: var(--blue);   color: #fff; }
+.btn-accent { background: var(--accent); color: var(--ink); }
+.btn-sm     { padding: 10px 18px; font-size: .95rem; }
+
+/* ---------- 3. Header (flexbox) ---------- */
+.site-header {
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 120px;
+}
+.brand {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--blue);
+  text-decoration: none;
+}
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+.main-nav a:not(.btn-main) {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+.main-nav .btn-main { padding: 18px 24px; }
+.menu-toggle,
+.menu-icon { display: none; }
+
+/* ---------- 4. Hero (grid 2 багана) ---------- */
+.hero-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 675px;
+}
+.hero-text {
+  background: var(--blue);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  padding: 64px 48px 64px 100px;
+}
+.hero-text h1 {
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+.hero-text .btn-accent { align-self: flex-start; }
+.hero-lead { font-size: 1.15rem; line-height: 1.6; margin: 0; }
+.eyebrow   { letter-spacing: .5px; margin: 0; }
+.hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- 5. Захиалгын карт ---------- */
+.booking-section { background: var(--soft); padding: 30px 0; }
+.booking {
+  background: #fff;
+  border-radius: 16px;
+  padding: 30px;
+}
+.booking-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.booking-top h2 { color: var(--blue); margin: 0; }
+.trip-options { display: flex; gap: 48px; }
+.trip-options .active { color: var(--blue); }
+.booking-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 20px;
+}
+.field {
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.field small { color: #6B7280; font-size: .85rem; }
+.field input {
+  border: none;
+  background: transparent;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+  outline: none;
+  padding: 0;
+}
+.btn-search { width: 100%; }
+
+/* ---------- 6. Секц, grid ---------- */
+.section { padding: 80px 0; }
+.section-alt { background: var(--soft); }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.section-head p, .sub { color: #6B7280; }
+.link-arrow { color: var(--blue); font-weight: 600; text-decoration: none; }
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.card-dest {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .06);
+}
+.card-dest img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.card-dest-body { padding: 20px 24px; }
+.card-dest-body small { color: #6B7280; }
+.card-dest-body h3 { margin: 4px 0 16px; font-weight: 700; }
+.card-dest-price { display: flex; justify-content: space-between; align-items: center; }
+.card-dest-price strong { color: var(--blue); font-size: 1.2rem; }
+.card-link { display: inline-block; margin-top: 12px; }
+.values h4 { color: var(--blue); font-weight: 700; }
+
+/* ---------- 7. Онцлох багц ---------- */
+.promo {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  margin-top: 32px;
+}
+.promo img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; display: block; }
+.promo-card { padding: 48px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.promo-card h3 { font-weight: 700; margin: 0; }
+.promo-price { font-size: 1.5rem; font-weight: 700; color: var(--blue); }
+.promo-card .btn-main { align-self: flex-start; }
+.badge-promo {
+  align-self: flex-start;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+/* ---------- 8. Холбоо барих ---------- */
+.contact-band { background: var(--blue); color: #fff; padding: 80px 0; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.contact-info { font-weight: 700; margin-top: 24px; margin-bottom: 0; }
+.contact-form {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.contact-form h2 { font-size: 1.5rem; color: var(--blue); margin: 0; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 14px 16px;
+  font: inherit;
+  background: var(--soft);
+}
+.contact-form button { align-self: flex-start; }
+
+/* ---------- 9. Footer ---------- */
+.site-footer { background: #0a1f5c; color: #cbd5e1; padding: 48px 0; }
+.site-footer .brand { color: #fff; font-size: 1.5rem; }
+.footer-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+.footer-links { display: flex; gap: 24px; margin-bottom: 12px; }
+.footer-links a { color: #fff; text-decoration: none; }
+
+/* ---------- 10. Дотоод хуудас ---------- */
+.page-hero { background: var(--blue); color: #fff; padding: 80px 0; }
+.page-hero h1 { font-weight: 700; font-size: 2.8rem; margin: 12px 0; }
+.page-hero .eyebrow { color: var(--accent); font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
+.stats strong { display: block; font-size: 2.6rem; color: var(--blue); }
+.stats span { color: #6B7280; }
+
+/* ---------- Санал болгох нислэгүүд (carousel) ---------- */
+.reco { background: #F4F7FB; }
+.reco-title {
+  text-align: center;
+  margin-bottom: 64px;
+  color: #0a1f5c;
+  font-size: 2.6rem;
+  font-weight: 700;
+}
+.carousel { position: relative; }
+.car-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.car-track::-webkit-scrollbar { display: none; }
+
+.reco-card {
+  position: relative;
+  flex: 0 0 calc((100% - 60px) / 4);   /* 4 card, 3 зай */
+  aspect-ratio: 5 / 6;
+  border-radius: 12px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(135deg, #5aa2e8, #0B4F9C);
+}
+.reco-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+.reco-card:hover img { transform: scale(1.05); }
+.reco-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 31, 92, .75) 0%, rgba(10, 31, 92, .25) 22%, transparent 40%);
+}
+.reco-info {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 22px;
+  z-index: 1;
+  text-align: center;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .35);
+}
+.reco-info strong { display: block; font-size: 1.5rem; font-weight: 600; line-height: 1.3; }
+.reco-info span { font-size: 1.05rem; opacity: .95; }
+
+/* Сумнууд: картын дээр, ирмэгээс дотогш */
+.car-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(55, 55, 55, .6);
+  color: #fff;
+  cursor: pointer;
+  transition: background .2s;
+}
+.car-btn svg { width: 22px; height: 22px; }
+.car-btn:hover { background: rgba(11, 79, 156, .9); }
+.car-btn.prev { left: 60px; }
+.car-btn.next { right: 60px; }
+
+/* ---------- 11. Онгоцон заагч ---------- */
+#plane-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s;
+  will-change: transform;
+}
+#plane-cursor svg {
+  display: block;
+  fill: var(--blue);
+  stroke: #fff;
+  stroke-width: 1;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .3));
+  transition: transform .2s, fill .2s;
+}
+#plane-cursor.visible { opacity: 1; }
+#plane-cursor.hidden  { opacity: 0; }
+#plane-cursor.big svg   { transform: scale(1.35); fill: var(--accent); }
+#plane-cursor.press svg { transform: scale(.85); }
+
+/* Хулганатай төхөөрөмж дээр энгийн заагчийг нууна (бичих талбараас бусад) */
+body.has-plane,
+body.has-plane a,
+body.has-plane button,
+body.has-plane label { cursor: none; }
+body.has-plane input,
+body.has-plane textarea { cursor: text; }
+
+/* ---------- 12. Респонсив ---------- */
+@media (max-width: 992px) {
+  .reco-card { flex-basis: calc((100% - 20px) / 2); }
+  .car-btn.prev { left: 16px; }
+  .car-btn.next { right: 16px; }
+  .hero-split, .promo, .contact-grid { grid-template-columns: 1fr; }
+  .hero-text { padding: 48px 24px; }
+  .booking-fields { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .header-flex { min-height: 80px; flex-wrap: wrap; }
+  .menu-icon { display: block; font-size: 1.8rem; cursor: pointer; }
+  .main-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0 24px;
+  }
+  .menu-toggle:checked ~ .main-nav { display: flex; }
+}
+@media (max-width: 576px) {
+  .reco-title { font-size: 1.9rem; margin-bottom: 32px; }
+  .reco-card { flex-basis: 85%; }
+  .car-btn { width: 40px; height: 40px; }
+  .booking-fields, .grid-3, .form-row, .stats { grid-template-columns: 1fr; }
+  .section-head { flex-direction: column; align-items: flex-start; }
+  .trip-options { gap: 16px; flex-wrap: wrap; }
+  .hero-text h1 { font-size: 2.3rem; }
+}
+
+/* ---------- 13. Нислэгийн хүснэгт ---------- */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; margin-bottom: 32px; }
+.filter-bar .field { flex: 1 1 200px; }
+.table-wrap { overflow-x: auto; }
+.flight-table { width: 100%; border-collapse: collapse; }
+.flight-table th, .flight-table td { padding: 14px 12px; border-bottom: 1px solid #E5E7EB; text-align: left; }
+.flight-table th { background: var(--soft); font-weight: 600; }
+.flight-table .price { font-weight: 600; color: var(--blue); white-space: nowrap; }
+
+/* ---------- 14. Аяллын багц ---------- */
+.pkg { border: 1px solid #E5E7EB; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px; background: #fff; }
+.pkg-featured { border: 2px solid var(--accent); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.pkg .badge-promo { align-self: flex-start; }
+.pkg-price { font-size: 1.6rem; font-weight: 700; color: var(--blue); margin: 0; }
+.pkg-list { padding-left: 18px; margin: 0 0 12px; flex: 1; }
+.pkg-list li { margin-bottom: 6px; }
+.pkg a { align-self: flex-start; }
+
+/* =====================================================
+   13. Django динамик хэсгүүд (Бие даалт №2)
+   ===================================================== */
+.main-nav a.active { color: var(--accent); }
+.main-nav form { margin: 0; }
+.main-nav button.btn-main { border: none; cursor: pointer; }
+.nav-ai { font-weight: 600; }
+
+.card-dest > a { display: block; }
+.card-desc { font-size: .9rem; color: #6b7280; min-height: 2.6em; }
+.img-placeholder {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, var(--blue), #3b82c4);
+  color: #fff; font-size: 2rem; font-weight: 700; letter-spacing: .15em;
+}
+.reco-card .img-placeholder { aspect-ratio: auto; height: 100%; min-height: 180px; }
+
+.detail-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: start; }
+.detail-img { width: 100%; max-height: 420px; object-fit: cover; border-radius: 16px; }
+.detail-side { background: var(--soft); border-radius: 16px; padding: 1.5rem; }
+.side-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .75rem 0; border-bottom: 1px solid #e5e7eb; color: inherit; text-decoration: none;
+}
+a.side-row:hover { color: var(--blue); }
+
+.form-narrow { max-width: 720px; }
+.card-form { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 2rem; box-shadow: 0 8px 24px rgba(15, 23, 42, .06); }
+.field-error { color: #dc2626; font-size: .85rem; margin-top: .25rem; }
+.contact-form .form-control { margin-bottom: .5rem; }
+.filter-bar select { border: none; background: transparent; width: 100%; outline: none; }
+
+/* AI чат */
+.chat-wrap { max-width: 820px; }
+.chat-box {
+  height: 440px; overflow-y: auto; padding: 1.25rem;
+  background: var(--soft); border-radius: 16px; border: 1px solid #e5e7eb;
+  display: flex; flex-direction: column; gap: .75rem;
+}
+.chat-msg { max-width: 80%; padding: .75rem 1rem; border-radius: 14px; line-height: 1.5; white-space: pre-wrap; }
+.chat-msg.user { align-self: flex-end; background: var(--blue); color: #fff; border-bottom-right-radius: 4px; }
+.chat-msg.bot { align-self: flex-start; background: #fff; border: 1px solid #e5e7eb; border-bottom-left-radius: 4px; }
+.chat-msg.error { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+.chat-msg.typing { color: #6b7280; font-style: italic; }
+.chat-suggest { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.chat-suggest button {
+  border: 1px solid var(--blue); color: var(--blue); background: #fff;
+  border-radius: 999px; padding: .35rem .9rem; font-size: .85rem; cursor: pointer;
+}
+.chat-suggest button:hover { background: var(--blue); color: #fff; }
+.chat-form { display: flex; gap: .5rem; }
+.chat-form input { flex: 1; border: 1px solid #d1d5db; border-radius: 12px; padding: .75rem 1rem; outline: none; }
+.chat-form input:focus { border-color: var(--blue); }
+.chat-form button:disabled { opacity: .6; }
+
+@media (max-width: 900px) {
+  .detail-grid { grid-template-columns: 1fr; }
+  .chat-msg { max-width: 92%; }
+  .chat-box { height: 60vh; }
+}
+.page-hero .code-tag { font-size: .5em; opacity: .75; letter-spacing: .1em; }
+.page-hero .eyebrow a { color: inherit; }
+
+/* AI зөвлөмжийн карт */
+.chat-msg.bot { max-width: 92%; }
+.rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .75rem; margin-top: .75rem; white-space: normal; }
+.rec-card { display: block; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; color: inherit; text-decoration: none; background: #fff; transition: transform .15s, box-shadow .15s; }
+.rec-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, .1); }
+.rec-card img, .rec-card .img-placeholder { width: 100%; height: 100px; object-fit: cover; aspect-ratio: auto; font-size: 1.2rem; }
+.rec-body { padding: .6rem .75rem; display: flex; flex-direction: column; gap: .15rem; }
+.rec-body small { color: #6b7280; }
+.rec-match { align-self: flex-start; background: #ecfdf5; color: #047857; font-size: .75rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px; }
+.rec-reasons { font-size: .75rem; }
+.similar-section h2 small { font-size: .55em; color: #6b7280; font-weight: 500; }

@@ -1,0 +1,13 @@
+{% extends 'airline/base.html' %}
+{% block title %}Хуудас олдсонгүй | SkySteppe{% endblock %}
+
+{% block content %}
+<section class="section text-center">
+  <div class="wrap">
+    <p class="eyebrow">АЛДАА 404</p>
+    <h1>✈ Энэ нислэг цуцлагдсан бололтой...</h1>
+    <p>Таны хайсан хуудас олдсонгүй эсвэл устгагдсан байна.</p>
+    <a href="{% url 'airline:index' %}" class="btn-accent">Нүүр хуудас руу буцах →</a>
+  </div>
+</section>
+{% endblock %}

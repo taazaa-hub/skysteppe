@@ -1,0 +1,22 @@
+{% extends 'airline/base.html' %}
+{% block title %}Бүртгүүлэх | SkySteppe{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="wrap form-narrow">
+    <form method="post" class="card-form" novalidate>
+      {% csrf_token %}
+      <h2>Бүртгүүлэх</h2>
+      {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% for err in field.errors %}<div class="field-error">{{ err }}</div>{% endfor %}
+        </div>
+      {% endfor %}
+      <button class="btn-accent">Бүртгүүлэх →</button>
+      <p class="mt-3">Бүртгэлтэй юу? <a href="{% url 'login' %}">Нэвтрэх</a></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

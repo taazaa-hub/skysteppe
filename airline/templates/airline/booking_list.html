@@ -1,0 +1,43 @@
+{% extends 'airline/base.html' %}
+{% load humanize %}
+{% block title %}Миний захиалга | SkySteppe{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">МИНИЙ ЗАХИАЛГА</p>
+    <h1>Сайн байна уу, {{ user.username }}!</h1>
+    <p>Таны нийт {{ bookings|length }} захиалга байна.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <a href="{% url 'airline:booking_create' %}" class="btn-accent mb-3 d-inline-block">+ Шинэ захиалга</a>
+    <div class="table-wrap">
+      <table class="flight-table">
+        <thead><tr><th>Нислэг</th><th>Зорчигч</th><th>Огноо</th><th>Тоо</th><th>Зэрэглэл</th><th>Нийт үнэ</th><th>Үүсгэсэн</th><th></th></tr></thead>
+        <tbody>
+        {% for b in bookings %}
+          <tr>
+            <td data-label="Нислэг"><strong>{{ b.flight.code }}</strong> → {{ b.flight.destination.city }}</td>
+            <td data-label="Зорчигч">{{ b.full_name }}</td>
+            <td data-label="Огноо">{{ b.travel_date|date:"Y.m.d" }}</td>
+            <td data-label="Тоо">{{ b.passengers }}</td>
+            <td data-label="Зэрэглэл">{{ b.get_seat_class_display }}</td>
+            <td data-label="Нийт үнэ" class="price">₮ {{ b.total_price|intcomma }}</td>
+            <td data-label="Үүсгэсэн">{{ b.created_at|naturaltime }}</td>
+            <td class="text-nowrap">
+              <a href="{% url 'airline:booking_update' b.pk %}" class="btn btn-sm btn-outline-primary">Засах</a>
+              <a href="{% url 'airline:booking_delete' b.pk %}" class="btn btn-sm btn-outline-danger">Цуцлах</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="8">Танд одоогоор захиалга алга. <a href="{% url 'airline:flights' %}">Нислэг хайх →</a></td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
