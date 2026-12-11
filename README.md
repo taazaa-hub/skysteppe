@@ -25,6 +25,15 @@ python manage.py runserver
 
 `DATABASE_URL` хоосон бол локал `db.sqlite3` ашиглана.
 
+## Vercel
+
+1. Vercel дээр **Add New → Project** сонгож GitHub repo-г import хийнэ.
+2. Environment Variables: `DJANGO_SECRET_KEY`, `DATABASE_URL` (Supabase **Transaction pooler**, port 6543).
+3. Deploy. Дараа нь `main` руу push хийх бүрт автоматаар шинэчлэгдэнэ.
+
+Шинэ migration-ийг локал дээрээс `python manage.py migrate` гэж ажиллуулна. Vercel-д файл хадгалагддаггүй тул
+чиглэлийн шинэ зургийг локал дээр `media/destinations/`-д нэмээд push хийнэ.
+
 ## Бүтэц
 
 | Хэсэг | Файл |

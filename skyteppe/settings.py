@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 
 import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -21,6 +22,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Нууц мэдээллийг .env файлаас уншина (.env нь GitHub-д орохгүй)
 load_dotenv(BASE_DIR / '.env')
+
+# Vercel дээр ажиллаж байгаа эсэх (VERCEL=1-ийг Vercel өөрөө тавьдаг)
+ON_VERCEL = bool(os.getenv('VERCEL'))
+
+if ON_VERCEL:
+    for _name in ('DJANGO_SECRET_KEY', 'DATABASE_URL'):
+        if not os.getenv(_name, '').strip():
+            raise ImproperlyConfigured(f'{_name} is missing: add it in Vercel -> Settings -> Environment Variables.')
 
 
 # Quick-start development settings - unsuitable for production
@@ -30,9 +39,16 @@ load_dotenv(BASE_DIR / '.env')
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'dev-only-insecure-key-change-me')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv('DJANGO_DEBUG', 'True') == 'True'
+DEBUG = not ON_VERCEL and os.getenv('DJANGO_DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = [h for h in os.getenv('DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost').split(',') if h]
+
+if ON_VERCEL:
+    ALLOWED_HOSTS.append('.vercel.app')
+    # Vercel HTTPS-ийг өөрөө хариуцаж, хүсэлтийг энэ header-тэй дамжуулдаг
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 
 
 # Application definition
@@ -88,6 +104,10 @@ if DATABASE_URL:
     DATABASES = {
         'default': dj_database_url.parse(DATABASE_URL, conn_max_age=60, ssl_require=True),
     }
+    # 6543 = Supabase transaction pooler (Vercel-д тохиромжтой): холболтыг хадгалж болохгүй
+    if DATABASES['default']['PORT'] == 6543:
+        DATABASES['default']['CONN_MAX_AGE'] = 0
+        DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True
 else:
     DATABASES = {
         'default': {
@@ -139,6 +159,11 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 # Хэрэглэгчийн upload хийсэн файлууд (ImageField)
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+# Vercel-д файл хадгалах диск байхгүй тул repo дахь зургуудыг static файлтай хамт CDN-ээс өгнө
+if ON_VERCEL:
+    STATICFILES_DIRS = [('media', MEDIA_ROOT)]
+    MEDIA_URL = 'static/media/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
